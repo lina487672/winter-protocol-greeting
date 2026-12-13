@@ -59,30 +59,51 @@
     .subtitle { color: #91aaa7; font-size: 11px; letter-spacing: .12em; }
     .subtitle b { color: var(--gold); font-weight: 400; }
     .recipient {
-      margin: 15px 0 -7px; color: var(--ice); font-size: 11px; letter-spacing: .24em;
-      text-shadow: 0 0 15px rgba(165,234,255,.35);
+      display: inline-flex; align-items: center; justify-content: center;
+      margin: 15px 0 0; padding: 7px 19px; border: 1px solid rgba(165,234,255,.56);
+      border-radius: 999px; background: rgba(37,102,120,.32); color: #dcf8ff;
+      font-size: clamp(16px, 2vw, 20px); font-weight: 700; letter-spacing: .14em;
+      text-shadow: 0 0 18px rgba(165,234,255,.75); box-shadow: 0 0 23px rgba(93,220,255,.17);
     }
+    .recipient[hidden], .signature[hidden] { display: none; }
     .greeting {
-      margin: 15px auto 0; color: #e5fff5; font: 500 18px/1.65 "Noto Serif SC", "Songti SC", "Microsoft YaHei", serif;
-      letter-spacing: .1em; text-shadow: 0 0 24px rgba(116,255,210,.25);
+      max-width: 90vw; margin: 13px auto 0; color: #e5fff5;
+      font: 500 clamp(18px, 2.2vw, 24px)/1.55 "Noto Serif SC", "Songti SC", "Microsoft YaHei", serif;
+      letter-spacing: .08em; white-space: pre-wrap; text-shadow: 0 0 24px rgba(116,255,210,.32);
     }
     .signature {
-      display: block; margin-top: 7px; color: var(--gold); font: 11px/1.5 "SFMono-Regular", Consolas, monospace;
-      letter-spacing: .2em;
+      display: block; margin-top: 8px; color: var(--gold); font: 14px/1.5 "SFMono-Regular", Consolas, monospace;
+      letter-spacing: .18em; text-shadow: 0 0 14px rgba(255,217,138,.42);
     }
     .panel {
-      position: absolute; z-index: 3; right: 5.2vw; top: 39%; width: 218px; padding: 17px 17px 15px;
+      position: absolute; z-index: 3; right: 5.2vw; top: 34%; width: 294px; max-height: 60vh;
+      overflow-y: auto; padding: 17px 17px 15px;
       border: 1px solid rgba(146,218,206,.17); border-radius: 13px; background: var(--glass);
       box-shadow: 0 14px 60px rgba(0,0,0,.24), inset 0 1px rgba(255,255,255,.035);
       backdrop-filter: blur(14px);
     }
-    .panel-title { display: flex; justify-content: space-between; color: #e4fff5; font-size: 10px; letter-spacing: .14em; }
-    .panel-title span:last-child { color: var(--mint); font-size: 9px; }
-    .meter { height: 2px; margin: 13px 0 14px; background: rgba(255,255,255,.08); overflow: hidden; }
-    .meter i { display: block; width: 78%; height: 100%; background: linear-gradient(90deg, #49d8bd, #c2ffb5); box-shadow: 0 0 10px var(--mint); }
-    .readout { display: flex; justify-content: space-between; color: #8ca9a5; font-size: 10px; margin: 7px 0; }
-    .readout b { color: #d7eee9; font-weight: 400; }
-    .readout .gold { color: var(--gold); }
+    .panel-title { color: #e4fff5; font-size: 11px; letter-spacing: .16em; }
+    .panel-note { margin: 6px 0 12px; color: #89a9a5; font-size: 10px; }
+    .field { display: block; margin-top: 11px; }
+    .field > span { display: block; margin-bottom: 5px; color: #9ab8b2; font-size: 9px; letter-spacing: .12em; }
+    .field input, .field textarea {
+      display: block; width: 100%; border: 1px solid rgba(154,224,210,.25); border-radius: 7px;
+      outline: none; padding: 9px 10px; background: rgba(3,14,19,.78); color: #e8fff8;
+      font: 12px/1.5 "SFMono-Regular", Consolas, "Microsoft YaHei", monospace;
+    }
+    .field textarea { min-height: 66px; max-height: 120px; resize: vertical; }
+    .field input:focus, .field textarea:focus {
+      border-color: rgba(116,255,210,.75); box-shadow: 0 0 0 2px rgba(116,255,210,.1);
+    }
+    .share-button, .share-button:hover {
+      width: 100%; margin-top: 13px; border-color: rgba(116,255,210,.55);
+      background: linear-gradient(100deg, rgba(33,112,92,.7), rgba(36,87,108,.72));
+      color: #eafff8; font-size: 10px; font-weight: 600;
+    }
+    .share-status { min-height: 1.5em; margin: 8px 0 0; color: var(--mint); font-size: 10px; }
+    .share-link { margin-top: 8px; }
+    .share-link[hidden] { display: none; }
+    .share-link input { font-size: 10px; }
     .controls {
       position: absolute; z-index: 3; left: 5.2vw; bottom: 12%; display: flex; gap: 9px;
     }
@@ -112,13 +133,17 @@
     @media (max-width: 720px) {
       .topbar, .footer { left: 22px; right: 22px; }
       .brand > span:nth-last-child(-n+2) { display: none; }
-      .hero { top: 13%; }
-      .greeting { margin-top: 12px; font-size: 17px; }
-      .panel { top: auto; right: 19px; bottom: 18%; width: 178px; padding: 13px; }
-      .controls { left: 20px; bottom: 8%; flex-direction: column; gap: 6px; }
-      button { min-width: 116px; padding: 8px 10px; }
-      .footer { bottom: 17px; font-size: 8px; }
-      .footer .coords { display: none; }
+      .hero { top: 10%; }
+      .recipient { margin-top: 12px; padding: 6px 16px; font-size: 17px; }
+      .greeting { margin-top: 10px; font-size: clamp(16px, 4.5vw, 20px); }
+      .panel {
+        top: auto; right: 16px; bottom: 62px; width: min(310px, calc(100vw - 32px));
+        max-height: 52vh; padding: 14px;
+      }
+      .controls { left: 12px; right: 12px; bottom: 12px; justify-content: space-between; gap: 5px; }
+      button { min-width: 0; flex: 1; padding: 8px 4px; font-size: 9px; white-space: nowrap; }
+      button .icon { margin-right: 3px; }
+      .footer { display: none; }
     }
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { animation-duration: .01ms !important; }
@@ -137,16 +162,20 @@
     <div class="hero">
       <div class="eyebrow">✦ &nbsp; a little holiday magic, compiled &nbsp; ✦</div>
       <h1>WINTER PROTOCOL</h1>
-      <div class="recipient">To wenhui</div>
-      <div class="greeting">Merry Christmas 愿你无忧，岁岁相守<span class="signature">— rian</span></div>
+      <div class="recipient" id="recipient-preview">To wenhui</div>
+      <div class="greeting" id="greeting-preview"><span id="message-preview">Merry Christmas 愿你无忧，岁岁相守</span><span class="signature" id="signature-preview">— rian</span></div>
     </div>
-    <aside class="panel" aria-label="圣诞树系统状态">
-      <div class="panel-title"><span>EVERGREEN CORE</span><span>● ONLINE</span></div>
-      <div class="meter"><i></i></div>
-      <div class="readout"><span>LIGHTS</span><b>2,024 <span class="gold">✦</span></b></div>
-      <div class="readout"><span>HOLIDAY SPIRIT</span><b class="gold">∞ %</b></div>
-      <div class="readout"><span>SNOWFALL</span><b>ENABLED</b></div>
-      <div class="readout"><span>JOY.exe</span><b>RUNNING</b></div>
+    <aside class="panel" aria-label="Personalize and share your greeting">
+      <div class="panel-title">MAKE IT YOURS <span aria-hidden="true">✦</span></div>
+      <p class="panel-note">改好称呼、祝福和署名，预览会即时更新。</p>
+      <form id="personalizer">
+        <label class="field"><span>TO / 收件人</span><input id="recipient-input" maxlength="40" value="wenhui" autocomplete="off"></label>
+        <label class="field"><span>YOUR GREETING / 祝福语</span><textarea id="message-input" maxlength="160" rows="3">Merry Christmas 愿你无忧，岁岁相守</textarea></label>
+        <label class="field"><span>FROM / 署名</span><input id="signature-input" maxlength="40" value="rian" autocomplete="off"></label>
+        <button class="share-button" type="submit">✦ 生成专属链接并分享</button>
+      </form>
+      <p class="share-status" id="share-status" role="status" aria-live="polite">手机可点分享按钮，或复制链接发到微信。</p>
+      <label class="field share-link" id="share-link-wrap" hidden><span>专属祝福链接（可长按复制）</span><input id="share-link" readonly></label>
     </aside>
     <div class="controls">
       <button id="spin" aria-pressed="true"><span class="icon">⟳</span>ROTATION: ON</button>
@@ -162,6 +191,20 @@
       const spinButton = document.querySelector("#spin");
       const snowButton = document.querySelector("#snow");
       const sparkleButton = document.querySelector("#sparkle");
+      const personalizer = document.querySelector("#personalizer");
+      const recipientInput = document.querySelector("#recipient-input");
+      const messageInput = document.querySelector("#message-input");
+      const signatureInput = document.querySelector("#signature-input");
+      const recipientPreview = document.querySelector("#recipient-preview");
+      const messagePreview = document.querySelector("#message-preview");
+      const signaturePreview = document.querySelector("#signature-preview");
+      const shareStatus = document.querySelector("#share-status");
+      const shareLink = document.querySelector("#share-link");
+      const shareLinkWrap = document.querySelector("#share-link-wrap");
+      const pageParams = new URLSearchParams(location.search);
+      if (pageParams.has("to")) recipientInput.value = pageParams.get("to");
+      if (pageParams.has("message")) messageInput.value = pageParams.get("message");
+      if (pageParams.has("from")) signatureInput.value = pageParams.get("from");
       const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
       let width, height, dpr, rotation = 0, spinning = !reducedMotion, snowing = true, extraSparkle = true;
       let last = 0;
@@ -221,7 +264,7 @@
         const bg = ctx.createRadialGradient(width * .5, height * .48, 0, width * .5, height * .48, Math.max(width, height) * .72);
         bg.addColorStop(0, "#10262b"); bg.addColorStop(.52, "#09171e"); bg.addColorStop(1, "#040b10");
         ctx.fillStyle = bg; ctx.fillRect(0, 0, width, height);
-        const cx = width * .5, cy = height * .5;
+        const cx = width * .5, cy = height * (width <= 720 || height < 620 ? .67 : .5);
         const scale = Math.min(width * .49, height * .49);
 
         for (const s of stars) {
@@ -310,6 +353,53 @@
         button.setAttribute("aria-pressed", String(active));
         button.lastChild.textContent = label;
       }
+      function renderGreeting() {
+        const recipient = recipientInput.value.trim();
+        recipientPreview.textContent = recipient ? `To ${recipient}` : "";
+        recipientPreview.hidden = !recipient;
+        messagePreview.textContent = messageInput.value.trim();
+        const signature = signatureInput.value.trim();
+        signaturePreview.textContent = signature ? `— ${signature}` : "";
+        signaturePreview.hidden = !signature;
+      }
+      async function shareGreeting(event) {
+        event.preventDefault();
+        renderGreeting();
+        const shareUrl = new URL("https://lina487672.github.io/winter-protocol-greeting/");
+        shareUrl.searchParams.set("to", recipientInput.value.trim());
+        shareUrl.searchParams.set("message", messageInput.value.trim());
+        shareUrl.searchParams.set("from", signatureInput.value.trim());
+        shareLink.value = shareUrl.toString();
+        shareLinkWrap.hidden = false;
+        shareStatus.textContent = "正在准备你的专属祝福…";
+        if (navigator.share) {
+          try {
+            await navigator.share({
+              title: `给${recipientInput.value.trim() || "朋友"}的圣诞祝福`,
+              text: messageInput.value.trim(),
+              url: shareUrl.toString()
+            });
+            shareStatus.textContent = "分享面板已打开，选择微信发送即可。";
+            return;
+          } catch (error) {
+            if (error.name === "AbortError") {
+              shareStatus.textContent = "分享已取消；专属链接仍显示在下方。";
+              return;
+            }
+          }
+        }
+        try {
+          if (!navigator.clipboard) throw new Error("Clipboard API unavailable");
+          await navigator.clipboard.writeText(shareUrl.toString());
+          shareStatus.textContent = "专属链接已复制，粘贴到微信发送即可。";
+        } catch {
+          shareLink.focus();
+          shareLink.select();
+          shareStatus.textContent = "链接已显示，请长按复制后发到微信。";
+        }
+      }
+      [recipientInput, messageInput, signatureInput].forEach(input => input.addEventListener("input", renderGreeting));
+      personalizer.addEventListener("submit", shareGreeting);
       spinButton.addEventListener("click", () => { spinning = !spinning; toggle(spinButton, spinning, `ROTATION: ${spinning ? "ON" : "OFF"}`); });
       snowButton.addEventListener("click", () => { snowing = !snowing; toggle(snowButton, snowing, `SNOW: ${snowing ? "ON" : "OFF"}`); });
       sparkleButton.addEventListener("click", () => { extraSparkle = !extraSparkle; toggle(sparkleButton, extraSparkle, extraSparkle ? "EXTRA SPARKLE" : "SOFT GLOW"); });
