@@ -205,6 +205,7 @@
       if (pageParams.has("to")) recipientInput.value = pageParams.get("to");
       if (pageParams.has("message")) messageInput.value = pageParams.get("message");
       if (pageParams.has("from")) signatureInput.value = pageParams.get("from");
+      renderGreeting();
       const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
       let width, height, dpr, rotation = 0, spinning = !reducedMotion, snowing = true, extraSparkle = true;
       let last = 0;
